@@ -409,9 +409,6 @@ class SinglePageRenderer(Renderer):
         # Prepare the title
         layout = PangoCairo.create_layout(ctx)
         layout.set_width(int((w_dots - 0.1*w_dots - logo_width - logo_width2) * Pango.SCALE))
-        #if not self.rc.i18n.isrtl():
-        #    layout.set_alignment(Pango.Alignment.LEFT)
-        #else:
         layout.set_alignment(Pango.Alignment.CENTER)
         fd = Pango.FontDescription(font_face)
         fd.set_size(Pango.SCALE)
