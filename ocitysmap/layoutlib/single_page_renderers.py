@@ -391,7 +391,7 @@ class SinglePageRenderer(Renderer):
             # TODO catch exceptions and just print warning instead?
             ctx.translate(w_dots - logo_width - 0.1*h_dots, 0.1*h_dots)
             ctx.set_source(grp)
-            ctx.paint_with_alpha(0.5)
+            ctx.paint_with_alpha(1.0)
             ctx.restore()
 
         # Retrieve and paint the extra logo to put to the left of the title
@@ -402,17 +402,17 @@ class SinglePageRenderer(Renderer):
             # TODO catch exceptions and just print warning instead?
             ctx.translate(0.4*h_dots, 0.1*h_dots)
             ctx.set_source(grp)
-            ctx.paint_with_alpha(0.5)
-            logo_width2 += 0.4*h_dots  # TODO: why hardcoding the distance between logo and text?
+            ctx.paint_with_alpha(1.0)
+            logo_width2 += 0.4*h_dots # TODO: why hardcoding the distance between logo and text?
             ctx.restore()
 
         # Prepare the title
         layout = PangoCairo.create_layout(ctx)
         layout.set_width(int((w_dots - 0.1*w_dots - logo_width - logo_width2) * Pango.SCALE))
-        if not self.rc.i18n.isrtl():
-            layout.set_alignment(Pango.Alignment.LEFT)
-        else:
-            layout.set_alignment(Pango.Alignment.RIGHT)
+        #if not self.rc.i18n.isrtl():
+        #    layout.set_alignment(Pango.Alignment.LEFT)
+        #else:
+        layout.set_alignment(Pango.Alignment.CENTER)
         fd = Pango.FontDescription(font_face)
         fd.set_size(Pango.SCALE)
         layout.set_font_description(fd)
