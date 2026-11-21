@@ -143,6 +143,7 @@ class Stylesheet:
             try:
                 results.append(Stylesheet.create_from_config_section(parser, name.strip(), locale))
             except Exception:
-                LOG.warning("%s style/overlay '%s' not found or incomplete" % (type, name.strip()))
+                if type != 'overlays': # having no overlay is fine
+                    LOG.warning("%s style/overlay '%s' not found or incomplete" % (type, name.strip()))
 
         return results
