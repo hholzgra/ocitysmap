@@ -179,13 +179,16 @@ class MapCanvas:
         shpid = os.path.basename(shape_file.get_filepath())
         s, r = mapnik.Style(), mapnik.Rule()
 
+        # "symbols" attribute changed to "symbolizers" in Mapnik 4.x
+        syms = r.symbolizers if hasattr(r, 'symbolizers') else r.symbols
+
         poly_sym = mapnik.PolygonSymbolizer()
         poly_sym.fill = color
-        r.symbols.append(poly_sym)
+        syms.append(poly_sym)
         line_sym = mapnik.LineSymbolizer()
         line_sym.stroke = color
         line_sym.stroke_width = float(line_width)
-        r.symbols.append(line_sym)
+        syms.append(line_sym)
         s.rules.append(r)
 
         self._map.append_style('style_%s' % shpid, s)
