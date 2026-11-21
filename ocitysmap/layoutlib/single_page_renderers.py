@@ -387,23 +387,27 @@ class SinglePageRenderer(Renderer):
         logo_width = 0
         if self.rc.logo:
             ctx.save()
-            grp, logo_width = self._get_logo(ctx, self.rc.logo, 0.8*h_dots)
-            # TODO catch exceptions and just print warning instead?
-            ctx.translate(w_dots - logo_width - 0.1*h_dots, 0.1*h_dots)
-            ctx.set_source(grp)
-            ctx.paint_with_alpha(1.0)
+            try:
+                grp, logo_width = self._get_logo(ctx, self.rc.logo, 0.8*h_dots)
+                ctx.translate(w_dots - logo_width - 0.1*h_dots, 0.1*h_dots)
+                ctx.set_source(grp)
+                ctx.paint_with_alpha(1.0)
+            except:
+                LOG.exception("Could not render default logo '%s'" % self.rc.logo)
             ctx.restore()
 
         # Retrieve and paint the extra logo to put to the left of the title
         logo_width2 = 0
         if self.rc.extra_logo:
             ctx.save()
-            grp, logo_width2 = self._get_logo(ctx, self.rc.extra_logo, 0.8*h_dots)
-            # TODO catch exceptions and just print warning instead?
-            ctx.translate(0.4*h_dots, 0.1*h_dots)
-            ctx.set_source(grp)
-            ctx.paint_with_alpha(1.0)
-            logo_width2 += 0.4*h_dots # TODO: why hardcoding the distance between logo and text?
+            try:
+                grp, logo_width2 = self._get_logo(ctx, self.rc.extra_logo, 0.8*h_dots)
+                ctx.translate(0.4*h_dots, 0.1*h_dots)
+                ctx.set_source(grp)
+                ctx.paint_with_alpha(1.0)
+                logo_width2 += 0.4*h_dots # TODO: why hardcoding the distance between logo and text?
+            except:
+                LOG.exception("Could not render extra logo '%s'" % self.rc.extra_logo)
             ctx.restore()
 
         # Prepare the title
